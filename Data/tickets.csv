@@ -1,0 +1,2 @@
+ticket_id,passenger_id,bus_id,seat_number,price,status,booked_at
+T001,P001,B001,5,15.0,Cancelled,2026-12-22 12:45

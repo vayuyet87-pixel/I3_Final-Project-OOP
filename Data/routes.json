@@ -1,0 +1,30 @@
+[
+  {
+    "route_id": "R001",
+    "origin": "Phnom Penh",
+    "destination": "Siem Reap",
+    "distance_km": 313.0,
+    "base_price": 15.0
+  },
+  {
+    "route_id": "R002",
+    "origin": "Phnom Penh",
+    "destination": "Koh Kong",
+    "distance_km": 272.0,
+    "base_price": 14.0
+  },
+  {
+    "route_id": "R003",
+    "origin": "Phnom Penh",
+    "destination": "Kampot",
+    "distance_km": 135.0,
+    "base_price": 10.0
+  },
+  {
+    "route_id": "R004",
+    "origin": "Phnom Penh",
+    "destination": "Kampong Cham",
+    "distance_km": 127.0,
+    "base_price": 12.0
+  }
+]

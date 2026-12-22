@@ -1,0 +1,37 @@
+[
+  {
+    "bus_id": "B001",
+    "plate": "2A-1234",
+    "type": "StandardBus",
+    "route_id": "R001",
+    "departure": "2026-12-21 07:00"
+  },
+  {
+    "bus_id": "B002",
+    "plate": "2B-5678",
+    "type": "VIP",
+    "route_id": "R001",
+    "departure": "2026-12-21 13:30"
+  },
+  {
+    "bus_id": "B003",
+    "plate": "3C-4410",
+    "type": "StandardBus",
+    "route_id": "R002",
+    "departure": "2026-12-22 07:15"
+  },
+  {
+    "bus_id": "B004",
+    "plate": "4D-5521",
+    "type": "StandardBus",
+    "route_id": "R003",
+    "departure": "2026-12-22 09:00"
+  },
+  {
+    "bus_id": "B005",
+    "plate": "",
+    "type": "VIP",
+    "route_id": "R002",
+    "departure": "2026-12-30 12:48"
+  }
+]

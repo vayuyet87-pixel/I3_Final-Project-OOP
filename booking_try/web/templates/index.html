@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Mekong Express – Bus Ticket Reservation</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@500;700;800&family=Nunito+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#fff8ec;--surface:#fff;--ink:#1d1a3a;--muted:#6b6786;--line:#eadfca;--indigo:#3b2e8a;--teal:#0e9aa7;--mango:#ffb400;--pink:#e0357a;--lime:#7bc043;--seat:#d9f1f3}
+:root[data-theme=dark]{--bg:#15122b;--surface:#201c40;--ink:#f6f1ff;--muted:#a9a3c9;--line:#363060;--seat:#27405a;--indigo:#8a7cff}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#15122b;--surface:#201c40;--ink:#f6f1ff;--muted:#a9a3c9;--line:#363060;--seat:#27405a;--indigo:#8a7cff}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.5 "Nunito Sans",system-ui,sans-serif}
+h1,h2,h3{font-family:Sora,system-ui,sans-serif;margin:0}
+header{background:linear-gradient(100deg,#3b2e8a,#e0357a 60%,#ffb400);color:#fff;padding:22px 20px 0}
+.brand{display:flex;align-items:center;gap:12px;max-width:1100px;margin:0 auto}.brand h1{font-size:1.6rem;font-weight:800}.brand p{margin:0;opacity:.9}.brand button{margin-left:auto}
+nav{display:flex;gap:6px;overflow-x:auto;max-width:1100px;margin:18px auto 0}
+nav button{background:rgba(255,255,255,.18);color:#fff;border:0;padding:10px 16px;border-radius:12px 12px 0 0;font:700 .95rem "Nunito Sans";cursor:pointer;white-space:nowrap}
+nav button.on{background:var(--bg);color:var(--ink)}
+main{max-width:1100px;margin:0 auto;padding:22px 16px 60px}
+.grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(210px,1fr))}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:16px}
+.kpi{color:#fff;border:0}.kpi b{font:800 2rem Sora;display:block}.k1{background:var(--indigo)}.k2{background:var(--teal)}.k3{background:var(--pink)}.k4{background:#e59a00;color:#1d1a3a}
+h2{font-size:1.3rem;margin:22px 0 12px}label{display:block;font-weight:700;font-size:.85rem;margin:10px 0 4px}
+input,select{width:100%;padding:10px 12px;border:2px solid var(--line);border-radius:10px;background:var(--surface);color:var(--ink);font:inherit}
+input:focus,select:focus,button:focus-visible{outline:3px solid var(--mango);outline-offset:1px}
+.btn{background:var(--indigo);color:#fff;border:0;padding:10px 18px;border-radius:10px;font:700 1rem "Nunito Sans";cursor:pointer}.btn.pink{background:var(--pink)}.btn.ghost{background:transparent;color:var(--ink);border:2px solid var(--line)}.btn.sm{padding:6px 12px;font-size:.85rem}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:end}.row>*{flex:1;min-width:140px}
+.tag{display:inline-block;padding:2px 10px;border-radius:99px;font:700 .78rem "Nunito Sans";color:#fff}.vip{background:var(--pink)}.std{background:var(--teal)}.act{background:var(--lime)}.can{background:#8b87a3}
+.bus{display:flex;gap:14px;align-items:center;flex-wrap:wrap}.bus .price{margin-left:auto;font:800 1.4rem Sora;color:var(--pink)}
+.bar{height:22px;border-radius:6px;background:linear-gradient(90deg,var(--teal),var(--lime));min-width:4px}
+.barrow{display:grid;grid-template-columns:150px 1fr 70px;gap:10px;align-items:center;margin:8px 0;font-size:.9rem}
+.occ{height:10px;border-radius:6px;background:var(--line);overflow:hidden}.occ i{display:block;height:100%;background:var(--mango)}
+.cabin{background:var(--surface);border:3px solid var(--indigo);border-radius:28px 28px 16px 16px;padding:16px;max-width:300px;margin:auto}
+.front{text-align:right;font-weight:700;color:var(--muted);margin-bottom:8px}.seats{display:grid;grid-template-columns:1fr 1fr 18px 1fr 1fr;gap:8px}
+.seat{aspect-ratio:1;border-radius:8px 8px 4px 4px;border:2px solid var(--teal);background:var(--seat);color:var(--ink);font:700 .8rem "Nunito Sans";cursor:pointer;padding:0}
+.seat.taken{background:var(--pink);border-color:var(--pink);color:#fff;cursor:not-allowed}.seat.pick{background:var(--mango);border-color:#b37e00;color:#1d1a3a;transform:scale(1.08)}
+.legend{display:flex;gap:14px;justify-content:center;margin-top:12px;font-size:.8rem;color:var(--muted)}
+.two{display:grid;gap:20px;grid-template-columns:1fr 1fr}@media(max-width:760px){.two{grid-template-columns:1fr}.barrow{grid-template-columns:100px 1fr 56px}}
+.table{width:100%;border-collapse:collapse}.table th,.table td{text-align:left;padding:9px 8px;border-bottom:1px solid var(--line)}.wrap{overflow-x:auto}
+#toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:12px 20px;border-radius:12px;font-weight:700;opacity:0;pointer-events:none;transition:opacity .2s;max-width:92vw;z-index:20}
+#toast.show{opacity:1}#toast.err{background:var(--pink);color:#fff}.empty{color:var(--muted);padding:14px;text-align:center}
+</style></head><body>
+<header><div class="brand"><div style="font-size:2.2rem" aria-hidden="true">🚌</div><div><h1>Mekong Express</h1><p>Bus ticket reservation</p></div>
+<button class="btn ghost sm" id="theme" style="color:#fff;border-color:#fff8">Switch theme</button></div><nav id="nav"></nav></header>
+<main id="view"></main><div id="toast" role="status"></div>
+<script>
+const S={tab:"Dashboard",all:[],buses:[],tickets:[],pax:[],routes:[],stats:{},sort:"price",q:"",sel:{bus:"",pax:"",seat:null,pay:"cash"},seats:[]};
+const $=s=>document.querySelector(s),esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c])),money=n=>"$"+Number(n).toFixed(2);
+async function api(p,o){const r=await fetch(p,o);const d=await r.json();if(!r.ok)throw Error(d.error||"Something went wrong.");return d}
+const post=(p,b)=>api(p,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(b||{})});
+function toast(m,err,ms){const t=$("#toast");t.textContent=m;t.className="show"+(err?" err":"");clearTimeout(toast.h);toast.h=setTimeout(()=>t.className="",ms||2800)}
+async function load(){[S.all,S.tickets,S.pax,S.routes,S.stats]=await Promise.all([api("/api/buses"),api("/api/tickets"),api("/api/passengers"),api("/api/routes"),api("/api/stats")]);await loadList();if(S.sel.bus)await loadSeats()}
+async function loadList(){S.buses=await api("/api/buses?sort="+S.sort+"&q="+encodeURIComponent(S.q))}
+async function loadSeats(){S.seats=(await api("/api/buses/"+S.sel.bus+"/seats")).seats}
+async function run(fn,ok,ms){try{const r=await fn();toast(ok(r),false,ms);await load();render()}catch(e){toast(e.message,true,4500)}}
+const busCard=b=>`<div class="card bus"><div><h3>${esc(b.route.origin)} to ${esc(b.route.destination)}</h3><div style="color:var(--muted)">${b.bus_id} · ${esc(b.plate)} · ${b.departure}</div></div>
+<span class="tag ${b.type==="VIP"?"vip":"std"}">${b.type}</span><span>${b.free_seats} of ${b.total_seats} seats free</span><span class="price">${money(b.price)}</span></div>`;
+const V={
+Dashboard(){const s=S.stats,by=Object.entries(s.revenue_by_destination),max=Math.max(1,...by.map(x=>x[1]));
+return `<div class="grid"><div class="card kpi k1">Revenue<b>${money(s.revenue)}</b>from active tickets</div><div class="card kpi k2">Tickets sold<b>${s.tickets_sold}</b>${s.tickets_cancelled} cancelled</div>
+<div class="card kpi k3">Occupancy<b>${s.occupancy_percent}%</b>across ${s.buses} buses</div><div class="card kpi k4">Passengers<b>${s.passengers}</b>registered</div></div>
+<div class="two"><div><h2>Revenue by destination</h2><div class="card">${by.map(x=>`<div class="barrow"><span>${esc(x[0])}</span><div class="bar" style="width:${x[1]/max*100}%"></div><b>${money(x[1])}</b></div>`).join("")||'<div class="empty">No tickets yet. Book one to see revenue.</div>'}</div></div>
+<div><h2>Seats filled per bus</h2><div class="card">${S.all.map(b=>{const p=Math.round(100*(b.total_seats-b.free_seats)/b.total_seats);return `<div class="barrow"><span>${b.bus_id} ${esc(b.route.destination)}</span><div class="occ"><i style="width:${p}%"></i></div><b>${p}%</b></div>`}).join("")}</div></div></div>`},
+Buses(){return `<div class="row card"><div><label for="q">Search destination</label><input id="q" value="${esc(S.q)}" placeholder="e.g. Kampot"></div>
+<div><label for="so">Sort by</label><select id="so"><option value="price" ${S.sort==="price"?"selected":""}>Price, low to high</option><option value="departure" ${S.sort==="departure"?"selected":""}>Departure time</option></select></div></div><div id="list"></div>`},
+Book(){const b=S.all.find(x=>x.bus_id===S.sel.bus);const seats=b?S.seats.map(s=>{const c=s.booked?"taken":S.sel.seat===s.number?"pick":"";return (s.number%4===3?"<span></span>":"")+`<button class="seat ${c}" data-seat="${s.number}" ${s.booked?"disabled":""} aria-label="Seat ${s.number}">${s.number}</button>`}).join(""):"";
+return `<div class="two"><div class="card"><h2 style="margin-top:0">Choose trip and passenger</h2><label for="bb">Bus</label><select id="bb"><option value="">Select a bus</option>${S.all.map(x=>`<option value="${x.bus_id}" ${x.bus_id===S.sel.bus?"selected":""}>${x.bus_id} · ${esc(x.route.origin)} to ${esc(x.route.destination)} · ${x.departure} · ${x.type}</option>`).join("")}</select>
+<label for="bp">Passenger</label><select id="bp"><option value="">Select a passenger</option>${S.pax.map(p=>`<option value="${p.passenger_id}" ${p.passenger_id===S.sel.pax?"selected":""}>${p.passenger_id} · ${esc(p.passenger_name)}</option>`).join("")}</select>
+<label for="by">Pay by</label><select id="by">${["cash","aba","wing"].map(m=>`<option value="${m}" ${m===S.sel.pay?"selected":""}>${m.toUpperCase()==="ABA"?"ABA":m[0].toUpperCase()+m.slice(1)}</option>`).join("")}</select>
+<p style="font-size:1.1rem">${b?`Seat <b>${S.sel.seat||"–"}</b> · Price <b style="color:var(--pink)">${money(b.price)}</b>`:"Pick a bus to see its seats."}</p><button class="btn pink" id="go">Book ticket</button></div>
+<div>${b?`<div class="cabin"><div class="front">Front of bus</div><div class="seats">${seats}</div><div class="legend"><span>⬜ Free</span><span>🟨 Yours</span><span>🟥 Taken</span></div></div>`:'<div class="card empty">The seat map appears here.</div>'}</div></div>`},
+Tickets(){return `<h2 style="margin-top:0">All tickets</h2><div class="card wrap"><table class="table"><tr><th>Ticket</th><th>Passenger</th><th>Bus</th><th>Seat</th><th>Price</th><th>Status</th><th></th></tr>
+${S.tickets.map(t=>`<tr><td>${t.ticket_id}</td><td>${esc(t.passenger_name||t.passenger_id)}</td><td>${t.bus_id}</td><td>${t.seat_number}</td><td>${money(t.price)}</td><td><span class="tag ${t.status==="Active"?"act":"can"}">${t.status}</span></td>
+<td>${t.status==="Active"?`<button class="btn ghost sm" data-cancel="${t.ticket_id}">Cancel ticket</button>`:""}</td></tr>`).join("")}</table>${S.tickets.length?"":'<div class="empty">No tickets yet. Book a seat first.</div>'}</div>`},
+Passengers(){return `<div class="two"><div class="card"><h2 style="margin-top:0">Register passenger</h2><label for="pn">Full name</label><input id="pn" placeholder="Sokha Chan"><label for="pp">Phone</label><input id="pp" placeholder="012345678">
+<p><button class="btn" id="addp">Register passenger</button></p></div><div class="card"><h2 style="margin-top:0">Passengers</h2>${S.pax.map(p=>`<div style="display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid var(--line)"><span><b>${esc(p.passenger_name)}</b><br><small style="color:var(--muted)">${p.passenger_id} · ${esc(p.passenger_phone)}</small></span><span class="tag act" style="align-self:center">${p.active_tickets} active</span></div>`).join("")}</div></div>`},
+Manage(){return `<div class="two"><div class="card"><h2 style="margin-top:0">Add route</h2><div class="row"><div><label for="ro">Origin</label><input id="ro" value="Phnom Penh"></div><div><label for="rd">Destination</label><input id="rd"></div></div>
+<div class="row"><div><label for="rk">Distance (km)</label><input id="rk" type="number" min="1"></div><div><label for="rp">Base price ($)</label><input id="rp" type="number" min="1" step="0.5"></div></div><p><button class="btn" id="addr">Add route</button></p></div>
+<div class="card"><h2 style="margin-top:0">Add bus</h2><div class="row"><div><label for="bt">Type</label><select id="bt"><option value="standard">Standard</option><option value="vip">VIP (x1.5 price)</option></select></div><div><label for="bl">Plate</label><input id="bl" placeholder="2A-1234"></div></div>
+<div class="row"><div><label for="br">Route</label><select id="br">${S.routes.map(r=>`<option value="${r.route_id}">${r.route_id} · ${esc(r.destination)}</option>`).join("")}</select></div><div><label for="bd">Departure</label><input id="bd" type="datetime-local"></div></div><p><button class="btn" id="addb">Add bus</button></p></div></div>`}};
+function drawList(){const l=$("#list");if(l)l.innerHTML=S.buses.map(busCard).join("")||'<div class="empty">No bus matches. Try another destination.</div>'}
+function render(){$("#nav").innerHTML=["Dashboard","Buses","Book","Tickets","Passengers","Manage"].map(t=>`<button class="${t===S.tab?"on":""}" data-tab="${t}">${t}</button>`).join("");$("#view").innerHTML=V[S.tab]();drawList();bind()}
+function bind(){document.querySelectorAll("[data-tab]").forEach(b=>b.onclick=()=>{S.tab=b.dataset.tab;render()});
+ if($("#q")){$("#q").oninput=async e=>{S.q=e.target.value;await loadList();drawList()};$("#so").onchange=async e=>{S.sort=e.target.value;await loadList();drawList()}}
+ if($("#bb")){$("#bb").onchange=async e=>{S.sel.bus=e.target.value;S.sel.seat=null;S.seats=[];if(S.sel.bus)await loadSeats();render()};$("#bp").onchange=e=>S.sel.pax=e.target.value;$("#by").onchange=e=>S.sel.pay=e.target.value;
+  document.querySelectorAll("[data-seat]").forEach(b=>b.onclick=()=>{S.sel.seat=+b.dataset.seat;render()});
+  $("#go").onclick=()=>run(async()=>{const r=await post("/api/book",{passenger_id:S.sel.pax,bus_id:S.sel.bus,seat_number:S.sel.seat||"",payment:S.sel.pay});S.sel.seat=null;return r},r=>`Booked ${r.ticket.ticket_id}, seat ${r.ticket.seat_number}. ${r.receipt}`,6000)}
+ document.querySelectorAll("[data-cancel]").forEach(b=>b.onclick=()=>run(()=>post("/api/tickets/"+b.dataset.cancel+"/cancel"),t=>"Cancelled "+t.ticket_id));
+ if($("#addp"))$("#addp").onclick=()=>run(()=>post("/api/passengers",{name:$("#pn").value,phone:$("#pp").value}),p=>`Registered ${p.passenger_name} as ${p.passenger_id}`);
+ if($("#addr"))$("#addr").onclick=()=>run(()=>post("/api/routes",{origin:$("#ro").value.trim(),destination:$("#rd").value.trim(),distance_km:$("#rk").value,base_price:$("#rp").value}),r=>"Added route "+r.route_id);
+ if($("#addb"))$("#addb").onclick=()=>run(()=>post("/api/buses",{type:$("#bt").value,plate:$("#bl").value.trim(),route_id:$("#br").value,departure:$("#bd").value.replace("T"," ")}),b=>"Added bus "+b.bus_id)}
+$("#theme").onclick=()=>{const d=document.documentElement,dark=getComputedStyle(d).getPropertyValue("--bg").trim()==="#15122b";d.dataset.theme=dark?"light":"dark"};
+load().then(render).catch(e=>{$("#view").innerHTML='<div class="card empty">Cannot reach the server: '+esc(e.message)+'</div>'});
+</script></body></html>
