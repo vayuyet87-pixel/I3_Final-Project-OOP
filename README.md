@@ -110,5 +110,5 @@ Giant Ibis (via Busbud and 12Go), redBus Cambodia and Omio, checked on
 are examples. See `Docs/data_sources.md` for the full table.
 
 ## Acknowledgment
-I used an AI assistant (Claude) for helping me doing some tasks and help me to check some bug,thinking some feature,One more thing i used them to help me drawing UML_class_diagram.
+I used youtube to search for flow of work and AI as an assistant (Claude) for helping me doing some tasks and help me to check some bug,thinking some feature,One more thing i used them to help me drawing UML_class_diagram.
 I wrote, tested and can explain the code in this project.
